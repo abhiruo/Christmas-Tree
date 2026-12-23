@@ -1,5 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -8,31 +6,78 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
-* { -webkit-tap-highlight-color: transparent; }
+* {
+  -webkit-tap-highlight-color: transparent;
+}
 :root{--bg:#050824;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050824}}
 :root[data-theme="dark"]{--bg:#050824}
 html,body{height:100%;margin:0;background:var(--bg);overflow:hidden;overscroll-behavior:none}
 canvas{position:fixed;left:0;top:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:pointer}
-#ui{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:130px;font-family:'Press Start 2P',ui-monospace,Menlo,Consolas,monospace;transition:opacity .9s,transform .9s}
+#ui{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:130px;
+  font-family:'Press Start 2P',ui-monospace,Menlo,Consolas,monospace;transition:opacity .9s,transform .9s}
 #ui.off{opacity:0;transform:scale(1.15);pointer-events:none}
-#ui h1{margin:0;padding:0 16px;text-align:center;font-weight:400;font-size:clamp(13px,4.2vw,34px);line-height:1.9;color:#ffd166;text-shadow:3px 3px 0 #7a1d2a,0 0 18px rgba(255,209,102,.55);animation:tw 2.4s steps(2) infinite}
+#ui h1{margin:0;padding:0 16px;text-align:center;font-weight:400;font-size:clamp(13px,4.2vw,34px);line-height:1.9;color:#ffd166;
+  text-shadow:3px 3px 0 #7a1d2a,0 0 18px rgba(255,209,102,.55);animation:tw 2.4s steps(2) infinite}
 @keyframes tw{50%{text-shadow:3px 3px 0 #7a1d2a,0 0 30px rgba(255,209,102,.9)}}
-#go{position:relative;width:clamp(150px,44vw,220px);height:clamp(118px,33vw,164px);border:0;padding:0;cursor:pointer;font:inherit;background:linear-gradient(90deg,transparent 41%,#ffd166 41%,#ffd166 59%,transparent 59%),#d62839;box-shadow:inset 6px 0 0 #ef5b6b,inset -6px 0 0 #9b1b2a,inset 0 -6px 0 #9b1b2a,0 0 0 4px #5a0f1a,0 10px 0 4px #3b0a12,0 0 50px rgba(255,77,109,.5);animation:bob 1.7s ease-in-out infinite;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#go::before{content:'';position:absolute;left:-10px;right:-10px;top:-30px;height:36px;background:linear-gradient(90deg,transparent 41.5%,#ffd166 41.5%,#ffd166 58.5%,transparent 58.5%),#ee3d52;box-shadow:inset 0 6px 0 #ff7a8a,inset 0 -6px 0 #a81f30,0 0 0 4px #5a0f1a}
-#go::after{content:'';position:absolute;left:50%;top:-76px;width:86px;height:50px;transform:translateX(-50%);background:linear-gradient(#e0a000,#e0a000) center/16px 26px no-repeat,#ffd166;clip-path:polygon(0 18%,28% 0,50% 36%,72% 0,100% 18%,100% 82%,72% 100%,50% 64%,28% 100%,0 82%);filter:drop-shadow(0 4px 0 #5a0f1a)}
-#go span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(11px,3.4vw,16px);color:#d62839;background:#fff7dc;padding:10px 12px;box-shadow:0 0 0 3px #5a0f1a,4px 4px 0 3px #3b0a12}
+
+#go{position:relative;width:clamp(150px,44vw,220px);height:clamp(118px,33vw,164px);border:0;padding:0;cursor:pointer;font:inherit;
+  background:
+    linear-gradient(90deg,transparent 41%,#ffd166 41%,#ffd166 59%,transparent 59%),
+    #d62839;
+  box-shadow:inset 6px 0 0 #ef5b6b,inset -6px 0 0 #9b1b2a,inset 0 -6px 0 #9b1b2a,0 0 0 4px #5a0f1a,0 10px 0 4px #3b0a12,0 0 50px rgba(255,77,109,.5);
+  animation:bob 1.7s ease-in-out infinite;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+#go::before{content:'';position:absolute;left:-10px;right:-10px;top:-30px;height:36px;
+  background:linear-gradient(90deg,transparent 41.5%,#ffd166 41.5%,#ffd166 58.5%,transparent 58.5%),#ee3d52;
+  box-shadow:inset 0 6px 0 #ff7a8a,inset 0 -6px 0 #a81f30,0 0 0 4px #5a0f1a}
+
+#go::after{content:'';position:absolute;left:50%;top:-76px;width:86px;height:50px;transform:translateX(-50%);
+  background:linear-gradient(#e0a000,#e0a000) center/16px 26px no-repeat,#ffd166;
+  clip-path:polygon(0 18%,28% 0,50% 36%,72% 0,100% 18%,100% 82%,72% 100%,50% 64%,28% 100%,0 82%);
+  filter:drop-shadow(0 4px 0 #5a0f1a)}
+#go span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;
+  font-size:clamp(11px,3.4vw,16px);color:#d62839;background:#fff7dc;padding:10px 12px;box-shadow:0 0 0 3px #5a0f1a,4px 4px 0 3px #3b0a12}
 #go:hover{filter:brightness(1.1)}
 #go:active{transform:translateY(6px);animation:none}
 @keyframes bob{50%{transform:translateY(-9px) rotate(-1.5deg)}}
-#greet{position:fixed;left:50%;top:9%;z-index:1;text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,0);font-family:'Mountains of Christmas','Brush Script MT',cursive;font-weight:700;line-height:.95;color:#fff;font-size:clamp(54px,17vw,150px);letter-spacing:1px;text-shadow:0 0 14px #ffd166,0 0 34px #ff4d6d,4px 4px 0 #b3122a}
+
+#greet{position:fixed;left:50%;top:9%;z-index:1;text-align:center;pointer-events:none;opacity:0;transform:translate(-50%,0);
+  font-family:'Mountains of Christmas','Brush Script MT',cursive;font-weight:700;line-height:.95;color:#fff;
+  font-size:clamp(54px,17vw,150px);letter-spacing:1px;
+  text-shadow:0 0 14px #ffd166,0 0 34px #ff4d6d,4px 4px 0 #b3122a}
 #greet span{display:block}
 #greet span+span{color:#ffe9a8}
-#mute{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:3;display:none;width:44px;height:44px;font-size:20px;line-height:1;border:3px solid #fff;background:rgba(5,8,36,.55);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#hint{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1;text-align:center;pointer-events:none;font-family:'Press Start 2P',ui-monospace,monospace;font-size:10px;color:#1b2a66;opacity:0;transition:opacity 1s}
+#mute{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:3;display:none;width:44px;height:44px;font-size:20px;line-height:1;
+  border:3px solid #fff;background:rgba(5,8,36,.55);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hint{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1;text-align:center;pointer-events:none;
+  font-family:'Press Start 2P',ui-monospace,monospace;font-size:10px;color:#1b2a66;opacity:0;transition:opacity 1s}
 #hint.show{opacity:.9}
 </style>
-<link rel="stylesheet" href="design.css">
+<style>
+#mute.show{display:block}
+#box{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,36,.72);font:15px/1.6 system-ui,sans-serif;color:#2a0b3a}
+#box[hidden],#box [hidden]{display:none}
+.paper{box-sizing:border-box;width:min(440px,100%);max-height:100%;overflow:auto;padding:20px;background:#fff7dc;border:4px solid #5a0f1a;box-shadow:0 10px 0 #3b0a12}
+.paper h2{margin:0 0 12px;font:700 32px/1.1 'Mountains of Christmas',cursive;color:#d62839}
+.paper button{font:700 15px system-ui,sans-serif;cursor:pointer;padding:10px 14px;border:3px solid #5a0f1a;background:#fff;color:#5a0f1a}
+.paper .main{background:#d62839;color:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:14px}
+.paper #list button{overflow-wrap:anywhere;background:linear-gradient(155deg,transparent 49%,#f1d99a 50%,transparent 52%),linear-gradient(205deg,transparent 49%,#f1d99a 50%,transparent 52%),#ffe9a8;min-height:72px;padding-top:30px}
+#read p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}
+#form input,#form textarea{box-sizing:border-box;width:100%;margin-bottom:8px;padding:10px;font:16px system-ui,sans-serif;border:2px solid #5a0f1a;background:#fff;color:#2a0b3a}
+.row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#status{margin:8px 0 0;min-height:1.6em}
+.cue{position:fixed;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;transform:translate(-50%,-50%)}
+.cue.show{opacity:1;visibility:visible}
+.cue b{font:700 26px/1 'Mountains of Christmas',cursive;white-space:nowrap;color:#2a0b3a;background:#fff7dc;padding:8px 14px;border:3px solid #d62839}
+.cue i{font-style:normal;font-size:40px;line-height:1;animation:press 1.1s ease-in-out infinite}
+@keyframes press{50%{translate:0 10px}}
+#tapSky{left:25%;top:40%}
+#tapSky::before{content:'';position:absolute;top:-8px;width:54px;height:54px;border:3px solid #fff;border-radius:50%;animation:ripple 1.1s ease-out infinite}
+@keyframes ripple{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
+#tapGift{transform:translate(-50%,-100%)}
+</style>
 </head>
 <body>
 <canvas id="c" aria-label="Animated pixel art Christmas tree under a full moon with fireworks"></canvas>
@@ -62,7 +107,3 @@ canvas{position:fixed;left:0;top:0;display:block;image-rendering:pixelated;image
     </div>
   </div>
 </div>
-<script src="wishes.js"></script>
-<script src="christmas.js"></script>
-</body>
-</html>
