@@ -4,7 +4,7 @@ const MY_LETTERS = [
 ];
 // To let everyone see each other's wishes, paste your Firebase Realtime Database URL here.
 // Example: 'https://your-project-default-rtdb.firebaseio.com'
-const DB_URL = 'https://christmas-final-default-rtdb.asia-southeast1.firebasedatabase.app/';
+const DB_URL = 'https://christmas-final-default-rtdb.asia-southeast1.firebasedatabase.app';
 // ====================================
 
 (() => {
