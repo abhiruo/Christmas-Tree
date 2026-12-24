@@ -1,11 +1,7 @@
-// ===== YOUR LETTERS: edit these =====
 const MY_LETTERS = [
   { name: 'From me', text: 'Merry Christmas! I hope your night is warm and full of good things.' },
 ];
-// To let everyone see each other's wishes, paste your Firebase Realtime Database URL here.
-// Example: 'https://your-project-default-rtdb.firebaseio.com'
 const DB_URL = 'https://christmas-28243-default-rtdb.asia-southeast1.firebasedatabase.app';
-// ====================================
 
 (() => {
 const $ = id => document.getElementById(id);
