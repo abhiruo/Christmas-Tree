@@ -28,10 +28,13 @@ async function load() {
   if (!DB_URL) return draw(local());
   draw([]); status.textContent = 'Opening the mailbag…';
   try {
-    const r = await fetch(url);
-    if (!r.ok) throw 0;
-    draw(Object.values(await r.json() || {}));
-    status.textContent = '';
+    const r = await fetch(url, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(wish)
+});
   } catch (e) { status.textContent = 'Could not load wishes. Close and try again.'; }
 }
 
